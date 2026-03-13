@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Animal Details</h2>
+
+<ul>
+    <li><strong>Name:</strong> {{ animal.name }}</li>
+    <li><strong>Size:</strong> {{ animal.size }}</li>
+    <li><strong>Diet:</strong> {{ animal.diet }}</li>
+    <li><strong>Gender:</strong> {{ animal.gender or "Unknown" }}</li>
+    <li><strong>Date of Birth:</strong> {{ animal.dateOfBirth or "Unknown" }}</li>
+    <li><strong>Location:</strong> {{ animal.location }}</li>
+    <li><strong>Alive:</strong> {{ "Yes" if animal.alive else "No" }}</li>
+    <li><strong>Created at:</strong> {{ animal.createdAt or "Unknown" }}</li>
+    <li><strong>Last modified:</strong> {{ animal.updatedAt or "Unknown" }}</li>
+</ul>
+
+{% endblock %}

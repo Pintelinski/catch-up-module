@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Transport Plan</h2>
+
+{% if plan %}
+    {% for location_plan in plan %}
+    <section>
+        <h3>Location: {{ location_plan.location }}</h3>
+
+        {% if location_plan.wagons %}
+        <ol>
+            {% for wagon in location_plan.wagons %}
+            <li>
+                <strong>{{ wagon.type|capitalize }} wagon ({{ wagon.points }} point{{ "s" if wagon.points != 1 else "" }})</strong>
+                <ul>
+                    {% for animal in wagon.animals %}
+                    <li>{{ animal.name }} — {{ animal.size }} {{ animal.diet }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+        </ol>
+        {% else %}
+        <p>No animals grouped for this location.</p>
+        {% endif %}
+    </section>
+    {% endfor %}
+{% else %}
+<p>No live animals are scheduled for transport.</p>
+{% endif %}
+
+{% endblock %}

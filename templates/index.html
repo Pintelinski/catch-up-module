@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Animal Overview</h2>
+
+<form method="get" class="filters">
+    <label>
+        Location:
+        <input name="location" value="{{ filters.location }}">
+    </label>
+
+    <label>
+        Size:
+        <select name="size">
+            <option value="">-- Any --</option>
+            <option value="small" {% if filters.size == "small" %}selected{% endif %}>Small</option>
+            <option value="medium" {% if filters.size == "medium" %}selected{% endif %}>Medium</option>
+            <option value="large" {% if filters.size == "large" %}selected{% endif %}>Large</option>
+        </select>
+    </label>
+
+    <label>
+        Diet:
+        <select name="diet">
+            <option value="">-- Any --</option>
+            <option value="carnivore" {% if filters.diet == "carnivore" %}selected{% endif %}>Carnivore</option>
+            <option value="herbivore" {% if filters.diet == "herbivore" %}selected{% endif %}>Herbivore</option>
+        </select>
+    </label>
+
+    <label>
+        <input type="checkbox" name="removed" value="1" {% if filters.show_removed %}checked{% endif %}>
+        Show removed
+    </label>
+
+    <button type="submit">Filter</button>
+</form>
+
+{% if animals %}
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Location</th>
+    <th>Size</th>
+    <th>Diet</th>
+    <th>Action</th>
+</tr>
+
+{% for a in animals %}
+<tr>
+    <td><a href="/animal/{{ a.animalId }}">{{ a.name }}</a></td>
+    <td>{{ a.location }}</td>
+    <td>{{ a.size }}</td>
+    <td>{{ a.diet }}</td>
+    <td>
+        {% if a.alive %}
+            <a href="/remove/{{ a.animalId }}">Remove</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>No animals match the filters.</p>
+{% endif %}
+
+{% endblock %}
